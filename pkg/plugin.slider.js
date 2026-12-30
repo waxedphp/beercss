@@ -30,35 +30,37 @@
       this.setRecord = function(RECORD){
         if (typeof that.dd.name == 'undefined') return;
         var rec = that.pluggable.getvar(that.dd.name, RECORD);
-        if (typeof rec != 'object') { return; };
-        
-        if (typeof rec.value == 'object') { 
+        if (!rec || typeof rec != 'object') { return; };
+
+        if (rec.value && typeof rec.value == 'object') {
           for(var i=0;i<that.ranges.length;i++) {
             if (typeof rec.value[i] == 'number') {
               $(that.ranges[i]).val(rec.value[i]);
             };
           }
         };
-        if ((typeof rec.value == 'number')
-          &&(that.ranges.length>0)) { 
+        if (rec.value && (typeof rec.value == 'number')
+          &&(that.ranges.length>0)) {
           $(that.ranges[that.ranges.length-1]).val(rec.value);
         };
+        if (typeof window.ui == 'function') window.ui(); // redraw the bar
       },
 
       this.free = function() {
 
       },
-      
+
       this.changed = function(ev) {
         //console.log(ev);
         for(var i=0;i<that.ranges.length;i++) {
           that.values[i] = $(that.ranges[i]).val();
         };
         //console.log(that.values);
-        
+
       },
 
-      this.mouseup = function(ev) {
+      this.done = function(ev) {
+        that.changed(ev);
         //console.log(this.values);
         if ((typeof that.dd.url == 'string')&&(typeof that.dd.action == 'string')) {
           var o = {
@@ -70,17 +72,18 @@
       },
 
       this.init=function() {
-        
+
         var w = $(this.element).data(pluginName);
         if (typeof w != 'undefined') return;
-        
+
         //console.log(pluginName);
         $(this.element).find('input[type=range]').each(function(i,a) {
           that.ranges.push(a);
           $(a).on('input', that.changed);
-          $(a).on('mouseup', function(ev){that.mouseup(ev)});
+          //$(a).on('mouseup', function(ev){that.mouseup(ev)});
+          $(a).on('change', that.done);
         });
-        
+
         $(this.element).data(pluginName, 'yes');
 
         inited = true;

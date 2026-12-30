@@ -10,7 +10,7 @@
         inited = false
         ;
 
-    function Instance(pluggable,element,dd){ 
+    function Instance(pluggable,element,dd){
       var that = this;
       this.pluggable = pluggable;
       this.element = element;
@@ -31,8 +31,8 @@
       this.setRecord = function(RECORD){
         if (typeof that.dd.name == 'undefined') return;
         var rec = that.pluggable.getvar(that.dd.name, RECORD);
-        if (typeof rec != 'object') { return; };
-        if (typeof rec.page == 'object') {
+        if (!rec || typeof rec != 'object') { return; };
+        if (rec.page && typeof rec.page == 'object') {
           if (typeof rec.page.count == 'number') {
             this.count = rec.page.count;
           };
@@ -45,11 +45,11 @@
           this.build();
         };
       },
-      
+
       this.click = function(ev,el) {
         //console.log(ev,$(el).data('pg'));
         if (typeof that.dd.action == 'undefined') return;
-        
+
         var pg = 0;
         switch($(el).data('pg')) {
           case 'first':
@@ -66,11 +66,11 @@
           break;
           default:
             pg = parseInt($(el).data('pg'));
-          break;      
+          break;
         }
         if (isNaN(pg)) pg = 0;
         var offset = pg * this.limit;
-        
+
         var o = {
           'page': pg,
           'limit': this.limit,
@@ -83,20 +83,20 @@
         } else {
           url = that.pluggable.getAjaxUrl();
         };
-        
+
         if (typeof that.dd.elemid != 'undefined') {
           o.ELEMID = that.dd.elemid;
         };
-        
+
         that.pluggable.sendData(o,url,that);
-        
+
       },
-      
+
       this.build = function() {
         var o = $(that.element);
         o.empty();
-        
-        var high = Math.floor(this.count / this.limit);
+        if (!(this.limit > 0)) this.limit = 10;
+        var high = Math.max(0, Math.ceil(this.count / this.limit) - 1);
         var pos = Math.floor(this.offset / this.limit);
         pos = Math.min(high, pos);
         this.page = pos;
@@ -106,7 +106,7 @@
         //console.log(high,pos,min,max);
         //console.log(this.limit);
         //console.log(this.offset);
-        
+
         var a = $('<nav class="group connected"></nav>').appendTo(o);
         var b = $('<button class="page-link left-round large" href="#" data-pg="first" aria-label="First"></button>')
         .appendTo(a).on('click', function(ev){ev.preventDefault();that.click(ev,this);});
@@ -125,7 +125,7 @@
         var b = $('<button class="page-link right-round large" href="#" data-pg="last" aria-label="Last"></button>')
         .appendTo(a).on('click', function(ev){ev.preventDefault();that.click(ev,this);});
         var c = $('<i>keyboard_tab</i>').appendTo(b);
-        
+
       },
 
       this.free = function() {

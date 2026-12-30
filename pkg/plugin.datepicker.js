@@ -11,7 +11,7 @@
         ;
     // = 'input[type="date"], .js-datepicker'
     function initDateAutoSubmit(selector) {
-        $(document).off('change').on('change', selector, function () {
+        $(selector).off('change.beerdate').on('change.beerdate', function () {
             const $input = $(this);
             if (!$input.val()) return;
             const $form = $input.closest('form');

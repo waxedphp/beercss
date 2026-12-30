@@ -55,6 +55,7 @@
         const reserved = ['url', 'action', 'interval'];
         for (var x in that.dd) {
           if (reserved.includes(x)) continue;
+          if (x.indexOf('plugin_') === 0) continue;
           data[x] = that.dd[x];
         };
         this.pluggable.sendData(data, this.dd.url, this);
@@ -71,7 +72,10 @@
       },
 
       this.free = function() {
-
+        if (typeof(that.pbinterval) != "undefined") {
+          clearInterval(that.pbinterval);
+          delete that.pbinterval;
+        };
       },
 
       this.init=function() {

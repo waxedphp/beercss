@@ -30,7 +30,7 @@
         var rec = that.pluggable.getvar(that.dd.name, RECORD);
         if (typeof rec == 'string') { rec = {value:rec}; };
         if (typeof rec == 'number') { rec = {value:rec}; };
-        if (typeof rec != 'object') { return; };
+        if (!rec || typeof rec != 'object') { return; };
         if ((typeof rec.value == 'string')||(typeof rec.value == 'number')) {
           //console.log('SELECT', rec.value);
           if ($(this.element).is('select')) {

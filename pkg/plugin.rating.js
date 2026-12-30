@@ -10,7 +10,7 @@
         inited = false
         ;
 
-    function Instance(pluggable,element,dd){ 
+    function Instance(pluggable,element,dd){
       var that = this;
       this.pluggable = pluggable;
       this.element = element;
@@ -31,7 +31,7 @@
       this.setRecord = function(RECORD){
         if (typeof that.dd.name == 'undefined') return;
         var rec = that.pluggable.getvar(that.dd.name, RECORD);
-        if (typeof rec != 'object') { return; };
+        if (!rec || typeof rec != 'object') { return; };
 
         if (typeof rec.rating == 'number') {
           this.rating = parseInt(rec.rating);
@@ -39,12 +39,13 @@
         if (typeof rec.reviews == 'number') {
           this.reviews = parseInt(rec.reviews);
         };
+        this.build();
       },
-      
+
       this.click = function(ev,el) {
         //console.log(ev,$(el).data('value'));
         if (typeof that.dd.action == 'undefined') return;
-        
+
         var r = 0;
         var o = {
           'action': that.dd.action
@@ -57,7 +58,7 @@
             r = parseInt($(el).data('value'));
             if (isNaN(r)) r = 0;
             o.rating = r;
-          break;      
+          break;
         }
         if (typeof that.dd.slug != 'undefined') {
           o.slug = that.dd.slug;
@@ -68,15 +69,15 @@
         } else {
           url = that.pluggable.getAjaxUrl();
         };
-        
+
         if (typeof that.dd.elemid != 'undefined') {
           o.ELEMID = that.dd.elemid;
         };
-        
+
         that.pluggable.sendData(o,url,that);
-        
+
       },
-      
+
       this.build = function() {
         var o = $(that.element);
         o.empty();
@@ -98,7 +99,7 @@
           .appendTo(o).on('click', function(ev){ev.preventDefault();that.click(ev, this);});
           a.text('('+this.reviews+' recenzii)');
         }
-        
+
       },
 
       this.free = function() {
@@ -111,7 +112,7 @@
         if (isNaN(this.rating)) this.rating = 0;
         this.reviews = 0;if (typeof that.dd.reviews != 'undefined') this.reviews = parseInt(that.dd.reviews);
         if (isNaN(this.reviews)) this.reviews = 0;
-        
+
         this.build();
 
         inited = true;

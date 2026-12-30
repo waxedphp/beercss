@@ -33,15 +33,15 @@
         var rec = that.pluggable.getvar(that.dd.name, RECORD);
 
         if (typeof rec == 'string') {
-            this.setval(rec); 
-        } else if (typeof rec == 'number') { 
-            this.setval(rec); 
-        } else if (typeof rec != 'object') { return; };
+            this.setval(rec);
+        } else if (typeof rec == 'number') {
+            this.setval(rec);
+        } else if (!rec || typeof rec != 'object') { return; };
 
         if (typeof rec.value == 'string') {
-            this.setval(rec.value); 
-        } else if (typeof rec.value == 'number') { 
-            this.setval(rec.value); 
+            this.setval(rec.value);
+        } else if (typeof rec.value == 'number') {
+            this.setval(rec.value);
         };
       },
 
@@ -54,16 +54,16 @@
         for(var i=0;i<that.pages.length;i++) {
           if (i==p) {
             $(that.pages[i]).addClass('active');
-            if (typeof that.tabs[i] != 'undefined') 
+            if (typeof that.tabs[i] != 'undefined')
               $(that.tabs[i]).addClass('active');
           } else {
             $(that.pages[i]).removeClass('active');
-            if (typeof that.tabs[i] != 'undefined') 
+            if (typeof that.tabs[i] != 'undefined')
               $(that.tabs[i]).removeClass('active');
           }
         };
       },
-      
+
       this.changed = function(ev) {
         var p = $(ev.currentTarget).data('page');
         //console.log(p);
@@ -71,11 +71,11 @@
         for(var i=0;i<that.pages.length;i++) {
           if (i==p) {
             $(that.pages[i]).addClass('active');
-            if (typeof that.tabs[i] != 'undefined') 
+            if (typeof that.tabs[i] != 'undefined')
               $(that.tabs[i]).addClass('active');
           } else {
             $(that.pages[i]).removeClass('active');
-            if (typeof that.tabs[i] != 'undefined') 
+            if (typeof that.tabs[i] != 'undefined')
               $(that.tabs[i]).removeClass('active');
           }
         };
@@ -88,11 +88,11 @@
           o[that.dd.name] = that.value;
           that.pluggable.sendData(o,that.dd.url,that);
         };
-        
+
       },
 
       this.init=function() {
-        
+
         //console.log(pluginName);
         $(this.element).find('div.page').each(function(i,a) {
           that.pages.push(a);

@@ -37,7 +37,7 @@ composer exec "wax --development"
 composer exec "wax --list"
 
 # compile either all of them:
-composer exec "wax --compile-all"
+composer exec "wax --compile"
 
 # or compile just particular one:
 composer exec "wax --compile=[NUMBER]"

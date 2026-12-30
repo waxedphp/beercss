@@ -71,7 +71,7 @@
         if (typeof that.dd.img == 'number') {
           var imb = $(that.element).closest('.waxed-beer-expansion-box');
           var ime = $(imb).find('.waxed-beer-expansion-img')[0];
-          console.log(ime);
+          //console.log(ime);
 
           var im = $(that.element).find('img');
           $(im).each(function(i,a){
@@ -86,7 +86,7 @@
         if (typeof that.dd.tag == 'number') {
           var imb = $(that.element).closest('.waxed-beer-expansion-box');
           var ime = $(imb).find('.waxed-beer-expansion-tag')[0];
-          console.log(ime);
+          //console.log(ime);
 
           var ul = $(that.element).find('ul');
           ul = ul[ul.length-1];

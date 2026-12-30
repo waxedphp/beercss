@@ -91,7 +91,7 @@ $dialog->open($onTime);
 ```php
 
 $onTime = 0;
-$dialog->open($onTime);
+$dialog->close($onTime);
 
 
 ```

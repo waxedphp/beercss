@@ -34,20 +34,16 @@
         $(that.element).find('textarea').each(function(i, e){
           that._resetInvalidationInput(e);
         });
-        
+
         for(var x in RECORD){
-          $(that.element).find('input[name='+x+']').each(function(i, e){
-            that._invalidateInput(x, e, RECORD[x]);
-          });
-          $(that.element).find('select[name='+x+']').each(function(i, e){
-            that._invalidateInput(x, e, RECORD[x]);
-          });
-          $(that.element).find('textarea[name='+x+']').each(function(i, e){
+          $(that.element).find('input, select, textarea').filter(function(){
+            return this.name === x;
+          }).each(function(i, e){
             that._invalidateInput(x, e, RECORD[x]);
           });
         };
       },
-      
+
       this._resetInvalidationInput = function(e) {
         if($(e).attr('type')=='hidden') return;
         var div =  $(e).closest('div.field');
@@ -58,7 +54,7 @@
         };
         $(div).removeClass('invalid');
       },
-      
+
       this._invalidateInput = function(x,e,s) {
         if($(e).attr('type')=='hidden') return;
         var div =  $(e).closest('div.field');
@@ -75,16 +71,16 @@
       this.setRecord = function(RECORD){
         if (typeof that.dd.name == 'undefined') return;
         var rec = that.pluggable.getvar(that.dd.name, RECORD);
-        if (typeof rec != 'object') { return; };
+        if (!rec || typeof rec != 'object') { return; };
 
       },
 
       this.free = function() {
 
       },
-      
+
       this.changed = function(ev) {
-        
+
       },
 
       this.mouseup = function(ev) {
@@ -92,7 +88,7 @@
       },
 
       this.init=function() {
-        
+
 
 
         inited = true;

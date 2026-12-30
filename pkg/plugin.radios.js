@@ -32,15 +32,15 @@
         var rec = that.pluggable.getvar(that.dd.name, RECORD);
 
         if (typeof rec == 'string') {
-            this.setval(rec); 
-        } else if (typeof rec == 'number') { 
-            this.setval(rec); 
-        } else if (typeof rec != 'object') { return; };
+            this.setval(rec);
+        } else if (typeof rec == 'number') {
+            this.setval(rec);
+        } else if (!rec || typeof rec != 'object') { return; };
 
         if (typeof rec.value == 'string') {
-            this.setval(rec.value); 
-        } else if (typeof rec.value == 'number') { 
-            this.setval(rec.value); 
+            this.setval(rec.value);
+        } else if (typeof rec.value == 'number') {
+            this.setval(rec.value);
         };
       },
 
@@ -51,11 +51,11 @@
         if (that.radios.length<1) return;
         for(var i=0;i<that.radios.length;i++) {
           if ($(that.radios[i]).val() == val) {
-            $(that.radios[i]).attr('checked', true);
+            $(that.radios[i]).prop('checked', true);
           }
         }
       },
-      
+
       this.changed = function(ev) {
         //console.log(ev);
         that.value = $(ev.currentTarget).val();
@@ -68,20 +68,20 @@
           o[that.dd.name] = that.value;
           that.pluggable.sendData(o,that.dd.url,that);
         };
-        
+
       },
 
       this.init=function() {
 
         var w = $(this.element).data(pluginName);
         if (typeof w != 'undefined') return;
-                
+
         //console.log(pluginName);
         $(this.element).find('input[type=radio]').each(function(i,a) {
           that.radios.push(a);
           $(a).on('input', that.changed);
         });
-        
+
         $(this.element).data(pluginName, 'yes');
 
         inited = true;

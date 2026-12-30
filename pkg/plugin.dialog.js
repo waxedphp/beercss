@@ -26,28 +26,28 @@
 
       this.invalidate = function(RECORD) {
       },
-      
+
       this.setRecord = function(RECORD){
         if (typeof that.dd.name == 'undefined') return;
         var rec = that.pluggable.getvar(that.dd.name, RECORD);
-        if (typeof rec != 'object') { return; };
-        if (typeof rec.commands == 'object') { 
-          for(var i=0;i<rec.commands.length;i++) {
-            if (typeof rec.commands[i] == 'object') {
-              //console.log(rec.commands[i]);
 
-              if (typeof rec.commands[i].mod == 'string') {
-                that.mod(rec.commands[i]);
-              }
-              if (typeof rec.commands[i].template == 'string') {
-                that.template(rec.commands[i]);
-              }
-              if (typeof rec.commands[i].open == 'boolean') {
-                that.open(rec.commands[i]);
-              }
-
+        if (!rec || typeof rec != 'object') { return; };
+        if (Array.isArray(rec.commands)) {
+          rec.commands.forEach(function(cmd) {
+            if (!cmd || typeof cmd != 'object') return;
+            var isTemplate = (typeof cmd.template == 'string');
+            var show = function() {
+              if (typeof cmd.mod == 'string') that.mod(cmd);
+              if (typeof cmd.open == 'boolean') that.open(cmd);
+            };
+            // trigger() inside template() handles ontime by itself
+            if (isTemplate) that.template(cmd);
+            if (cmd.ontime > 0) {
+              setTimeout(show, cmd.ontime);
+            } else {
+              show();
             }
-          }
+          });
         };
 
       },
@@ -64,7 +64,7 @@
         } else {
           $(that.element).removeClass('active').removeClass('max')
           .removeClass('left').removeClass('right').removeClass('top').removeClass('bottom')
-          .removeClass('blur').removeClass('overlay');
+          .removeClass('blur').removeClass('overlay').removeClass('modal');
           if (that.overlayElement) {
             $(that.overlayElement).removeClass('active');
           };
@@ -85,9 +85,9 @@
       this.free = function() {
 
       },
-      
+
       this.changed = function(ev) {
-        
+
       },
 
       this.mouseup = function(ev) {

@@ -33,15 +33,14 @@
         var rec = that.pluggable.getvar(that.dd.name, RECORD);
 
         if (typeof rec == 'string') {
-            this.setval(rec); 
-        } else if (typeof rec == 'number') { 
-            this.setval(rec); 
-        } else if (typeof rec != 'object') { return; };
-
+            this.setval(rec);
+        } else if (typeof rec == 'number') {
+            this.setval(rec);
+        } else if (!rec || typeof rec != 'object') { return; };
         if (typeof rec.value == 'string') {
-            this.setval(rec.value); 
-        } else if (typeof rec.value == 'number') { 
-            this.setval(rec.value); 
+            this.setval(rec.value);
+        } else if (typeof rec.value == 'number') {
+            this.setval(rec.value);
         };
       },
 
@@ -74,7 +73,7 @@
           }
         };
       },
-      
+
       this.changed = function(ev) {
         //console.log(ev);
         if ($(ev.currentTarget).is('button')) {
@@ -86,7 +85,7 @@
           //console.log('button');
         } else if ($(ev.currentTarget).is('input')) {
           if ($(ev.currentTarget).is(':checked')) {
-            
+
           };
         }
         var val = 0;
@@ -99,14 +98,14 @@
         }
         for(var i=0;i<that.buttons.length;i++) {
           if ($(that.buttons[i]).hasClass('border')) {
-            
+
           } else {
             var v = Number($(that.buttons[i]).val());
             //console.log(v);
             val = Math.trunc(val) | Math.trunc(v);
           }
         }
-        
+
         that.value = val;
         //console.log(that.value);
 
@@ -117,11 +116,11 @@
           o[that.dd.name] = that.value;
           that.pluggable.sendData(o,that.dd.url,that);
         };
-        
+
       },
 
       this.init=function() {
-        
+
         var oh = $(this.element).data(pluginName);
         if (typeof oh == 'object') {
           //console.log(oh);

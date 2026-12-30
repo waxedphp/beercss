@@ -4,6 +4,8 @@ return [
   'js' => [
     //NODE . '/beercss/dist/cdn/beer.js',
     //NODE . '/material-dynamic-colors/dist/cdn/material-dynamic-colors.min.js',
+    $PATH . '/dev/material-dynamic-colors.js',
+    $PATH . '/dev/beercss.js',
     $PATH . '/plugin.js',
     $PATH . '/plugin.slider.js',
     $PATH . '/plugin.radios.js',

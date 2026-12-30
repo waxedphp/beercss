@@ -43,8 +43,7 @@ class Setter extends \Waxedphp\Waxedphp\Php\Setters\AbstractSetter {
   */
   public function value(mixed $value = null): array {
     $a = [];
-    $a = array_merge($a, $this->setup);
-    $b = $this->getArrayOfAllowedOptions();
+    $b = array_merge($this->getArrayOfAllowedOptions(), $this->setup);
     if (!empty($b)) {
       $a['config'] = $b;
     };
