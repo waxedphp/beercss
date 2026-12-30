@@ -11,6 +11,7 @@ return [
     $PATH . '/plugin.tabs.js',
     $PATH . '/plugin.list.js',
     $PATH . '/plugin.datepicker.js',
+    $PATH . '/plugin.progress.js',
     $PATH . '/plugin.select.js',
     $PATH . '/plugin.pagination.js',
     $PATH . '/plugin.rating.js',
