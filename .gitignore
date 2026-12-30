@@ -2,4 +2,5 @@
 src/*.phpcommented.php
 src/Uploaders/*.phpcommented.php
 *.patch
-
+pkg/dev
+pkg/dev/*
