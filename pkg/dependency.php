@@ -9,6 +9,8 @@ return [
     $PATH . '/plugin.radios.js',
     $PATH . '/plugin.switches.js',
     $PATH . '/plugin.tabs.js',
+    $PATH . '/plugin.list.js',
+    $PATH . '/plugin.datepicker.js',
     $PATH . '/plugin.select.js',
     $PATH . '/plugin.pagination.js',
     $PATH . '/plugin.rating.js',

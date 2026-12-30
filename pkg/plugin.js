@@ -2,7 +2,7 @@
 ;(function ( $, window, document, undefined ) {
 
     var pluginName = 'beercss',
-        _search = '.waxed-beer',
+        _search = '^body.waxed-beer',
         _api = [],
         defaults = {
             propertyName: "value"
@@ -404,7 +404,7 @@ function updateTheme(source) {
         const kebabCase = key.replace(/([a-z0-9]|(?=[A-Z]))([A-Z])/g, "$1-$2").toLowerCase();
         style += "--" + kebabCase + ":" + value + ";";
       }
-      
+
       return style;
     };
     _lastTheme.light = toCss(theme.light);
@@ -689,6 +689,31 @@ export {
 window.ui = ui;
 
 
+    function isSameOrigin(url) {
+      try {
+        return new URL(url || '', document.baseURI).origin === window.location.origin;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function changeTopUrl(url) {
+        var replace = true;
+        const target = new URL(url, window.location.href).href;
+
+        try {
+            if (window.top === window.self) {
+                replace ? window.location.replace(target) : (window.location.href = target);
+                return true;
+            }
+            replace ? window.top.location.replace(target) : (window.top.location.href = target);
+            return true;
+        } catch (err) {
+            return false;
+        }
+    }
+
+
 
     function Instance(pluggable,element,dd){
       var that = this;
@@ -702,26 +727,33 @@ window.ui = ui;
       };
 
       this.invalidate = function(RECORD){
-        
+
       },
 
       this.setRecord = function(RECORD){
         if (typeof that.dd.name == 'undefined') return;
         var rec = that.pluggable.getvar(that.dd.name, RECORD);
         if (typeof rec != 'object') { return; };
-        if (typeof rec.theme == 'string') { 
-          setTimeout(function(){
-            //console.log('THEME', rec.theme);
-            ui("theme", rec.theme);
-          },1);
-        };
-        if (typeof rec.mode == 'string') { 
-          setTimeout(function(){
-            //console.log('setting mode');
-            ui("mode", rec.mode);
-          },1);
-        };
 
+        console.log(rec);
+        if (typeof rec.config == 'object') {
+          if (typeof rec.config.theme == 'string') {
+            setTimeout(function(){
+              //console.log('THEME', rec.theme);
+              ui("theme", rec.config.theme);
+            },1);
+          };
+          if (typeof rec.config.mode == 'string') {
+            setTimeout(function(){
+              //console.log('setting mode');
+              ui("mode", rec.config.mode);
+            },1);
+          };
+        };
+        if (typeof rec.changeTopUrl == 'string') {
+          var url = rec.changeTopUrl;
+          if (isSameOrigin(url)) changeTopUrl(url);
+        };
       },
 
 
@@ -730,14 +762,14 @@ window.ui = ui;
       },
 
       this.init=function() {
-        
+
         var w = $(this.element).data(pluginName);
         if (typeof w != 'undefined') return;
 
-        //console.log('BEEEER');
+        console.log('BEEEER', that.dd.name);
         //ui("theme", '#00ff00');
         //setTimeout(function(){ui("mode", 'light');},1000);
-        
+
         $(this.element).data(pluginName, 'yes');
 
         inited = true;

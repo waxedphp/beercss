@@ -38,11 +38,11 @@
               $(a).prop('selected', false);
             });
             if ($(this.element).hasClass('canAddMissingOption')) {
-              if ($(this.element).find('option[value=\'' + rec.value + '\']').length<1) {
-                $('<option value="' + rec.value + '" >' + rec.value + '</option>').appendTo(this.element);
+              if ($(this.element).find('option').filter(function () { return this.value === String(rec.value); }).length<1) {
+                $(this.element).append(new Option(rec.value, rec.value));
               };
             };
-            $(this.element).find('option[value=\'' + rec.value + '\']').prop('selected', true);
+            $(this.element).find('option').filter(function () { return this.value === String(rec.value); }).prop('selected', true);
           };
           if ($(this.element).is('label')) {
             $(this.element).text(rec.value);
@@ -52,7 +52,7 @@
           };
         };
       },
-      
+
       this.sendData = function(value) {
         if ((typeof that.dd.url == 'string')&&(typeof that.dd.action == 'string')) {
           var o = {
@@ -60,7 +60,7 @@
           };
           o[that.dd.name] = value;
           that.pluggable.sendData(o,that.dd.url,that);
-        };        
+        };
       },
 
 
@@ -78,7 +78,7 @@
             $(this.element).find('option').each(function(i,a){
               $(a).prop('selected', false);
             });
-            $(this.element).find('option[value=\'' + this.dd.value + '\']').prop('selected', true);
+            $(this.element).find('option').filter(function () { return this.value === String(that.dd.value); }).prop('selected', true);
           };
           if ($(this.element).is('label')) {
             $(this.element).text(this.dd.value);
@@ -92,7 +92,7 @@
           //console.log( this.value );
           that.sendData(this.value);
         });
-        
+
         $(this.element).data(pluginName, 'yes');
 
         inited = true;

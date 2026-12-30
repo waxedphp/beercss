@@ -8,15 +8,17 @@ class Setter extends \Waxedphp\Waxedphp\Php\Setters\AbstractSetter {
    */
   private array $setup = [
   ];
-  
+
   /**
    * allowed options
    *
    * @var array<mixed> $_allowedOptions
    */
   protected array $_allowedOptions = [
-    'mode', 'theme'
+    'mode', 'theme', 'changeTopUrl'
   ];
+
+  protected string $changeTopUrl = '';
 
   function setMode($mode) {
     $this->setup['mode'] = $mode;
@@ -25,6 +27,11 @@ class Setter extends \Waxedphp\Waxedphp\Php\Setters\AbstractSetter {
 
   function setTheme($theme) {
     $this->setup['theme'] = $theme;
+    return $this;
+  }
+
+  function changeTopUrl(string $url) {
+    $this->changeTopUrl = $url;
     return $this;
   }
 
@@ -40,6 +47,9 @@ class Setter extends \Waxedphp\Waxedphp\Php\Setters\AbstractSetter {
     $b = $this->getArrayOfAllowedOptions();
     if (!empty($b)) {
       $a['config'] = $b;
+    };
+    if ($this->changeTopUrl) {
+      $a['changeTopUrl'] = $this->changeTopUrl;
     };
     if (!is_null($value)) {
       $a['value'] = $value;
