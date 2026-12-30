@@ -3,7 +3,7 @@
     "description": "Build material design in record time without stress for devs - within WaxedPHP environment.",
     "type": "library",
     "license": "MIT",
-    "version": "0.3.13",
+    "version": "0.3.14",
     "autoload": {
         "psr-4": {
             "Waxedphp\\Beercss\\": "src/"
@@ -15,6 +15,6 @@
         }
     ],
     "require": {
-      "waxedphp/waxedphp":"^0.3.0"
+      "waxedphp/waxedphp":"^0.3.27"
     }
 }
