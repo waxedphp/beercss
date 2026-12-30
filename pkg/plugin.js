@@ -735,7 +735,7 @@ window.ui = ui;
         var rec = that.pluggable.getvar(that.dd.name, RECORD);
         if (typeof rec != 'object') { return; };
 
-        console.log(rec);
+        //console.log(rec);
         if (typeof rec.config == 'object') {
           if (typeof rec.config.theme == 'string') {
             setTimeout(function(){
@@ -766,7 +766,7 @@ window.ui = ui;
         var w = $(this.element).data(pluginName);
         if (typeof w != 'undefined') return;
 
-        console.log('BEEEER', that.dd.name);
+        //console.log('BEEEER', that.dd.name);
         //ui("theme", '#00ff00');
         //setTimeout(function(){ui("mode", 'light');},1000);
 
